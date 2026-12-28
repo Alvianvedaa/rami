@@ -441,116 +441,6 @@
       transform: scale(1.08);
     }
 
-    /* Menu ditutup dari admin (Out of stock) */
-    .menu-card.sold-out .card-image-wrap img,
-    .menu-card.sold-out .emoji-fallback {
-      filter: grayscale(1);
-      opacity: 0.55;
-    }
-
-    .menu-card.sold-out .card-title,
-    .menu-card.sold-out .card-price {
-      color: var(--text-muted);
-    }
-
-    .menu-card.sold-out:hover {
-      transform: none;
-      box-shadow: var(--shadow-soft);
-      border-color: var(--border-color);
-    }
-
-    .oos-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--danger);
-      color: #fff;
-      border-radius: var(--radius-pill);
-      padding: 4px 12px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      box-shadow: 0 3px 10px rgba(201, 92, 92, 0.35);
-    }
-
-    .btn-add-item:disabled {
-      background: var(--pink-subtle);
-      box-shadow: none;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* Banner Jam Operasional & Status Buka/Tutup Toko */
-    .store-status-banner {
-      background: var(--cream-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 10px 20px;
-      transition: all .2s ease;
-      position: sticky;
-      top: 74px;
-      z-index: 46;
-    }
-
-    .store-status-banner.closed {
-      background: #FDEDED;
-      border-color: rgba(201, 92, 92, 0.35);
-    }
-
-    .store-status-banner.open-banner {
-      background: #F0F6EE;
-      border-color: rgba(95, 138, 99, 0.25);
-    }
-
-    .store-banner-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 0.86rem;
-      text-align: center;
-      flex-wrap: wrap;
-    }
-
-    .store-status-banner.closed .store-banner-inner {
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .store-status-banner.open-banner .store-banner-inner {
-      color: var(--pink-deep);
-      font-weight: 600;
-    }
-
-    .status-dot-pulse {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .store-status-banner.closed .status-dot-pulse {
-      background: var(--danger);
-      box-shadow: 0 0 8px rgba(201, 92, 92, 0.6);
-    }
-
-    .store-status-banner.open-banner .status-dot-pulse {
-      background: var(--success);
-      box-shadow: 0 0 8px rgba(95, 138, 99, 0.6);
-    }
-
-    @media (max-width: 640px) {
-      .store-status-banner {
-        top: calc(60px + env(safe-area-inset-top, 0px));
-        padding: 8px 14px;
-        font-size: 0.8rem;
-      }
-
-      .filter-section {
-        top: calc(96px + env(safe-area-inset-top, 0px)) !important;
-      }
-    }
-
     /* Cart Drawer */
     .drawer-backdrop {
       position: fixed;
@@ -1506,6 +1396,96 @@
         z-index: 5;
       }
     }
+
+    /* ===== Layar Toko Tutup Sementara ===== */
+    .store-closed-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(247, 245, 239, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .store-closed-overlay.open {
+      display: flex;
+    }
+
+    .store-closed-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hover);
+      max-width: 440px;
+      width: 100%;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .store-closed-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--blush);
+      border: 1px solid var(--pink-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .store-closed-card h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .store-closed-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .store-closed-retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(116, 139, 111, 0.35);
+    }
+
+    .store-closed-retry:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-add-item:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    body.store-closed {
+      overflow: hidden;
+    }
   </style>
 </head>
 
@@ -1524,14 +1504,6 @@
       </button>
     </div>
   </header>
-
-  <!-- Store Operating Hours Banner -->
-  <div class="store-status-banner open-banner" id="storeStatusBanner">
-    <div class="container store-banner-inner">
-      <span class="status-dot-pulse" id="storeStatusDot"></span>
-      <span id="storeStatusBannerText">Memeriksa status operasional toko...</span>
-    </div>
-  </div>
 
   <!-- Main Container -->
   <div class="container">
@@ -1733,6 +1705,16 @@
     </div>
   </footer>
 
+  <!-- Overlay: Toko Sedang Tutup Sementara -->
+  <div class="store-closed-overlay" id="storeClosedOverlay" role="dialog" aria-modal="true" aria-labelledby="storeClosedTitle">
+    <div class="store-closed-card">
+      <div class="store-closed-icon" aria-hidden="true">🌙</div>
+      <h2 id="storeClosedTitle">Toko Sedang Tutup</h2>
+      <p id="storeClosedMessageText">Maaf, saat ini Rami Coffee &amp; Eatery sedang tutup sementara dan belum menerima pesanan online.</p>
+      <button type="button" class="store-closed-retry" id="btnRecheckStoreStatus">Cek Status Lagi</button>
+    </div>
+  </div>
+
   <script>
     /* ------------------------------------------------------------- */
     /* STATE & CONFIG                                                */
@@ -1765,44 +1747,54 @@
     let cart = {};
     let activeCategory = 'semua';
     let appliedPromo = null;
-    let settings = { qrisImage: 'qris.svg', merchantName: 'RAMI COFFEE & EATERY', taxPercent: 10 };
-    let storeStatus = { open: true, reason: '', schedule: { openHour: 13, openMinute: 0, closeHour: 21, closeMinute: 0, scheduleText: '13:00 - 21:00 WIB' } };
+    let settings = {
+      qrisImage: 'qris.svg',
+      merchantName: 'RAMI COFFEE & EATERY',
+      taxPercent: 10,
+      storeOpen: true,
+      closedMessage: 'Maaf, saat ini Rami Coffee & Eatery sedang tutup sementara dan belum menerima pesanan online.'
+    };
     let currentFulfillment = 'dine-in';
     let qrisCountdownInterval = null;
 
-    // Menu dianggap ditutup jika admin mengatur available = false atau active = false
-    const isClosed = p => !!p && (p.available === false || p.available === 'false' || p.available === 0 || p.active === false || p.is_active === false);
-
     const fmt = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
-    /* ------------------------------------------------------------- */
-    /* SYNC DATA DARI BACKEND                                        */
-    /* ------------------------------------------------------------- */
-    async function loadStorefrontData() {
-      try {
-        const stRes = await fetch(`${BACKEND_URL}/store-status?_=${Date.now()}`, { cache: 'no-store' });
-        if (stRes.ok) {
-          storeStatus = await stRes.json();
-          renderStoreBanner();
-        }
-      } catch (e) {
-        console.warn('Gagal memuat status operasional toko:', e);
+    function isStoreOpen() {
+      return settings.storeOpen !== false;
+    }
+
+    function applyStoreStatus() {
+      const closed = !isStoreOpen();
+      const overlay = document.getElementById('storeClosedOverlay');
+      const msgEl = document.getElementById('storeClosedMessageText');
+      const keepModalOpen =
+        document.getElementById('qrisModalOverlay')?.classList.contains('open') ||
+        document.getElementById('successModalOverlay')?.classList.contains('open');
+
+      if (msgEl) {
+        msgEl.textContent = settings.closedMessage || 'Maaf, saat ini Rami Coffee & Eatery sedang tutup sementara dan belum menerima pesanan online.';
       }
 
-      try {
-        const pRes = await fetch(`${BACKEND_URL}/products?_=${Date.now()}`, { cache: 'no-store' });
-        if (pRes.ok) {
-          const data = await pRes.json();
-          if (data.storage === 'memory') console.warn('[Rami] Backend memakai penyimpanan MEMORI (DATABASE_URL belum tersambung) - status Out of stock tidak permanen.');
-          if (Array.isArray(data.products) && data.products.length > 0) {
-            console.info('[Rami] out-of-stock aktif, menu ditutup:', data.products.filter(isClosed).map(x => x.name));
-            products = data.products;
-          }
-        }
-      } catch (e) {
-        console.error('Gagal mengambil menu dari backend:', e);
+      if (closed && !keepModalOpen) {
+        closeDrawer();
+        document.getElementById('checkoutModalOverlay')?.classList.remove('open');
       }
 
+      if (overlay) overlay.classList.toggle('open', closed && !keepModalOpen);
+      document.body.classList.toggle('store-closed', closed && !keepModalOpen);
+
+      const openCart = document.getElementById('openCartBtn');
+      if (openCart) openCart.disabled = closed;
+
+      const checkoutBtn = document.getElementById('btnOpenCheckoutModal');
+      if (checkoutBtn && closed) checkoutBtn.disabled = true;
+
+      document.querySelectorAll('.btn-add-item').forEach(btn => {
+        btn.disabled = closed;
+      });
+    }
+
+    async function fetchStoreSettings() {
       try {
         const sRes = await fetch(`${BACKEND_URL}/settings`);
         if (sRes.ok) {
@@ -1815,23 +1807,31 @@
           }
         }
       } catch (e) { }
+      applyStoreStatus();
+    }
+
+    /* ------------------------------------------------------------- */
+    /* SYNC DATA DARI BACKEND                                        */
+    /* ------------------------------------------------------------- */
+    async function loadStorefrontData() {
+      try {
+        const pRes = await fetch(`${BACKEND_URL}/products`);
+        if (pRes.ok) {
+          const data = await pRes.json();
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            products = data.products;
+          }
+        }
+      } catch (e) {
+        products = [];
+        console.error('Gagal mengambil menu dari Supabase melalui backend:', e);
+      }
+
+      await fetchStoreSettings();
 
       renderMenu();
       renderCart();
-    }
-
-    function renderStoreBanner() {
-      const banner = document.getElementById('storeStatusBanner');
-      const text = document.getElementById('storeStatusBannerText');
-      if (!banner || !text) return;
-      if (storeStatus.open) {
-        banner.className = 'store-status-banner open-banner';
-        const sch = storeStatus.schedule?.scheduleText || `${String(storeStatus.schedule?.openHour ?? 13).padStart(2, '0')}:${String(storeStatus.schedule?.openMinute ?? 0).padStart(2, '0')} - ${String(storeStatus.schedule?.closeHour ?? 21).padStart(2, '0')}:${String(storeStatus.schedule?.closeMinute ?? 0).padStart(2, '0')} WIB`;
-        text.innerHTML = `<strong>Toko Sedang Buka</strong> &middot; Jam Operasional: ${sch}`;
-      } else {
-        banner.className = 'store-status-banner closed';
-        text.innerHTML = `⛔ <strong>Mohon maaf, Rami Coffee saat ini sedang TUTUP.</strong> (${storeStatus.reason || 'Buka pukul 13:00 - 21:00 WIB'}) &mdash; Anda tetap dapat melihat menu kami.`;
-      }
+      applyStoreStatus();
     }
 
     /* ------------------------------------------------------------- */
@@ -1863,32 +1863,26 @@
 
       filtered.forEach(p => {
         const card = document.createElement('div');
-        const soldOut = isClosed(p); // ditutup di admin
-        const storeClosed = !storeStatus.open;
-        const isDisabled = soldOut || storeClosed;
-        card.className = 'menu-card' + (soldOut ? ' sold-out' : '');
+        card.className = 'menu-card';
 
         let mediaContent = '';
         if (p.image) {
           mediaContent = `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">`;
         } else {
-          mediaContent = `<span class="emoji-fallback">${p.icon || '☕'}</span>`;
+          mediaContent = p.icon || '☕';
         }
-
-        const buttonTooltip = storeClosed ? 'Toko sedang tutup (13:00 - 21:00 WIB)' : (soldOut ? 'Out of stock' : 'Tambah ke Keranjang');
 
         card.innerHTML = `
       <div class="card-image-wrap">
         ${mediaContent}
         <span class="card-cat-badge">${p.cat || 'Menu'}</span>
-        ${soldOut ? '<span class="oos-badge">Out of stock</span>' : ''}
       </div>
       <div class="card-details">
         <h3 class="card-title">${p.name}</h3>
         <p class="card-desc">${p.desc || 'Diracik dengan bahan berkualitas tinggi dan kesegaran terbaik.'}</p>
         <div class="card-footer">
           <span class="card-price">${fmt(p.price)}</span>
-          <button class="btn-add-item" data-id="${p.id}" title="${buttonTooltip}" ${isDisabled ? 'disabled' : ''}>+</button>
+          <button class="btn-add-item" data-id="${p.id}" title="Tambah ke Keranjang" ${!isStoreOpen() ? 'disabled' : ''}>+</button>
         </div>
       </div>
     `;
@@ -1923,13 +1917,8 @@
     /* CART & PROMO CODE LOGIC                                       */
     /* ------------------------------------------------------------- */
     function addToCart(id) {
-      if (!storeStatus.open) {
-        alert(`Mohon maaf, pemesanan belum bisa diproses karena toko sedang tutup.\n(${storeStatus.reason || 'Jam operasional: 13:00 - 21:00 WIB'})`);
-        return;
-      }
-      const prod = products.find(p => p.id === id);
-      if (isClosed(prod)) {
-        alert('Mohon maaf, menu ini sedang Out of stock.');
+      if (!isStoreOpen()) {
+        applyStoreStatus();
         return;
       }
       cart[id] = (cart[id] || 0) + 1;
@@ -2003,14 +1992,7 @@
       const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
 
       document.getElementById('cartCountBadge').textContent = totalCount;
-      const checkoutBtn = document.getElementById('btnOpenCheckoutModal');
-      if (!storeStatus.open) {
-        checkoutBtn.disabled = true;
-        checkoutBtn.textContent = 'Toko Sedang Tutup';
-      } else {
-        checkoutBtn.disabled = totalCount === 0;
-        checkoutBtn.textContent = 'Lanjut ke Pembayaran';
-      }
+      document.getElementById('btnOpenCheckoutModal').disabled = totalCount === 0 || !isStoreOpen();
 
       const itemsListEl = document.getElementById('cartItemsList');
 
@@ -2178,28 +2160,7 @@
     const tableGroup = document.getElementById('tableGroup');
     const checkoutMiniReceipt = document.getElementById('checkoutMiniReceipt');
 
-    btnOpenCheckoutModal.onclick = async () => {
-      if (!storeStatus.open) {
-        alert(`Mohon maaf, pemesanan belum bisa diproses karena toko sedang tutup.\n(${storeStatus.reason || 'Jam operasional: 13:00 - 21:00 WIB'})`);
-        return;
-      }
-      // Ambil status menu & toko terbaru, buang item yang baru saja ditutup admin
-      await loadStorefrontData();
-      if (!storeStatus.open) {
-        alert(`Mohon maaf, toko baru saja ditutup.\n(${storeStatus.reason || 'Jam operasional: 13:00 - 21:00 WIB'})`);
-        return;
-      }
-      const closed = Object.keys(cart).filter(id => {
-        const prod = products.find(p => p.id === id);
-        return isClosed(prod);
-      });
-      if (closed.length) {
-        const names = closed.map(id => products.find(p => p.id === id)?.name || id);
-        closed.forEach(id => delete cart[id]);
-        renderCart();
-        alert('Maaf, menu berikut sedang Out of stock dan dihapus dari keranjang:\n- ' + names.join('\n- '));
-        if (Object.keys(cart).length === 0) return;
-      }
+    btnOpenCheckoutModal.onclick = () => {
       closeDrawer();
       renderMiniReceipt();
       checkoutModalOverlay.classList.add('open');
@@ -2266,8 +2227,8 @@
     let pendingOrderPayload = null;
 
     document.getElementById('btnProceedPayment').onclick = () => {
-      if (!storeStatus.open) {
-        alert(`Mohon maaf, pemesanan belum bisa diproses karena toko sedang tutup.\n(${storeStatus.reason || 'Jam operasional: 13:00 - 21:00 WIB'})`);
+      if (!isStoreOpen()) {
+        applyStoreStatus();
         return;
       }
       const name = document.getElementById('inputCustName').value.trim();
@@ -2466,6 +2427,15 @@
         const data = await res.json();
 
         if (!res.ok) {
+          if (data.storeClosed) {
+            settings.storeOpen = false;
+            settings.closedMessage = data.error || settings.closedMessage;
+            stopPolling();
+            qrisModalOverlay.classList.remove('open');
+            checkoutModalOverlay.classList.remove('open');
+            applyStoreStatus();
+            return;
+          }
           throw new Error(data.error || 'Gagal menyimpan pesanan');
         }
 
@@ -2502,6 +2472,7 @@
       activeOrderId = null;
       qrisModalOverlay.classList.remove('open');
       checkoutModalOverlay.classList.remove('open');
+      applyStoreStatus();
     };
 
     document.getElementById('btnBackFromQrisModal').onclick = () => {
@@ -2509,6 +2480,7 @@
       activeOrderId = null;
       qrisModalOverlay.classList.remove('open');
       checkoutModalOverlay.classList.add('open');
+      applyStoreStatus();
     };
 
     /* ------------------------------------------------------------- */
@@ -2529,6 +2501,12 @@
         if (res.ok) {
           showSuccessScreen(data.order, data.olsera);
           resetCustomerState();
+          return;
+        }
+        if (data.storeClosed) {
+          settings.storeOpen = false;
+          settings.closedMessage = data.error || settings.closedMessage;
+          applyStoreStatus();
           return;
         }
         throw new Error(data.error || 'Pesanan gagal disimpan');
@@ -2645,18 +2623,34 @@
       document
         .getElementById('successModalOverlay')
         .classList.remove('open');
+      applyStoreStatus();
     };
+
+    document.getElementById('btnRecheckStoreStatus').onclick = async () => {
+      const btn = document.getElementById('btnRecheckStoreStatus');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+      try {
+        await fetchStoreSettings();
+        if (!isStoreOpen()) {
+          btn.textContent = 'Masih Tutup — Cek Lagi';
+        } else {
+          btn.textContent = 'Cek Status Lagi';
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) fetchStoreSettings();
+    });
 
     /* Inisialisasi awal */
     window.addEventListener(
       'DOMContentLoaded',
       () => {
         loadStorefrontData();
-        // Segarkan status toko & out of stock setiap 15 detik tanpa reload halaman
-        setInterval(() => { if (!document.hidden) loadStorefrontData(); }, 15000);
-        document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) loadStorefrontData();
-        });
       }
     );
   </script>
