@@ -1706,11 +1706,14 @@
   </footer>
 
   <!-- Overlay: Toko Sedang Tutup Sementara -->
-  <div class="store-closed-overlay" id="storeClosedOverlay" role="dialog" aria-modal="true" aria-labelledby="storeClosedTitle">
+  <div class="store-closed-overlay" id="storeClosedOverlay" role="dialog" aria-modal="true"
+    aria-labelledby="storeClosedTitle">
     <div class="store-closed-card">
       <div class="store-closed-icon" aria-hidden="true">🌙</div>
       <h2 id="storeClosedTitle">Toko Sedang Tutup</h2>
-      <p id="storeClosedMessageText">Maaf, saat ini Rami Coffee &amp; Eatery sedang tutup sementara dan belum menerima pesanan online.</p>
+      <p id="storeClosedMessageText">Maaf, saat ini Rami Coffee &amp; Eatery sedang tutup sementara dan belum menerima
+        pesanan online.</p>
+      <div id="storeClosedHours" style="display:none;margin:-8px 0 18px;padding:8px 14px;border-radius:999px;background:var(--blush);color:var(--pink-deep);font-size:0.82rem;font-weight:700;"></div>
       <button type="button" class="store-closed-retry" id="btnRecheckStoreStatus">Cek Status Lagi</button>
     </div>
   </div>
@@ -1774,6 +1777,15 @@
       if (msgEl) {
         msgEl.textContent = settings.closedMessage || 'Maaf, saat ini Rami Coffee & Eatery sedang tutup sementara dan belum menerima pesanan online.';
       }
+      const hoursEl = document.getElementById('storeClosedHours');
+      if (hoursEl) {
+        if (settings.autoSchedule && settings.openTime && settings.closeTime) {
+          hoursEl.textContent = `Jam operasional: ${settings.scheduleText || `${settings.openTime} – ${settings.closeTime} WIB`}`;
+          hoursEl.style.display = 'inline-block';
+        } else {
+          hoursEl.style.display = 'none';
+        }
+      }
 
       if (closed && !keepModalOpen) {
         closeDrawer();
@@ -1818,8 +1830,12 @@
         const pRes = await fetch(`${BACKEND_URL}/products`);
         if (pRes.ok) {
           const data = await pRes.json();
-          if (Array.isArray(data.products) && data.products.length > 0) {
-            products = data.products;
+          if (Array.isArray(data.products)) {
+            products = data.products.filter(p => p.active !== false);
+            const activeIds = new Set(products.map(p => p.id));
+            Object.keys(cart).forEach(id => {
+              if (!activeIds.has(id)) delete cart[id];
+            });
           }
         }
       } catch (e) {

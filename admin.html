@@ -268,6 +268,75 @@
       flex-wrap: wrap;
     }
 
+    .schedule-box {
+      border-top: 1px solid var(--bd);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chk-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .chk-row input[type='checkbox'] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--pk);
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      gap: 12px;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+
+    .time-row .f {
+      margin: 0;
+      min-width: 130px;
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .sound-grid .f {
+      margin: 0;
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vol-row input[type='range'] {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      accent-color: var(--pk);
+      cursor: pointer;
+    }
+
+    .vol-val {
+      min-width: 40px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--pk);
+    }
+
     .body {
       padding: 28px;
       max-width: 1300px;
@@ -396,6 +465,10 @@
       padding: 12px 14px;
       border-bottom: 1px solid var(--bd);
       vertical-align: middle;
+    }
+
+    tr.off td {
+      opacity: 0.58;
     }
 
     tr:hover td {
@@ -824,6 +897,7 @@
         <div class="mu" id="vs"></div>
       </div>
       <div>
+        <button type="button" class="pos store-btn" id="soundMuteTop" title="Bisukan / aktifkan suara pesanan masuk">🔊<span id="soundTxtTop">Suara On</span></button>
         <button type="button" class="pos store-btn" id="storeToggleTop" title="Klik untuk membuka atau menutup web awal"><i></i><span id="storeTxtTop">Memeriksa...</span></button>
         <div class="pos" id="posBadge"><i></i><span id="posTxt">Memeriksa...</span></div>
         <button class="b sm" id="refresh">↻ Segarkan</button>
@@ -848,9 +922,59 @@
           </div>
           <div class="f" style="margin-bottom: 0">
             <label for="storeClosedMsg">Pesan yang tampil saat toko tutup</label>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap">
-              <input id="storeClosedMsg" style="flex: 1; min-width: 220px" placeholder="Maaf, saat ini toko sedang tutup sementara..." />
-              <button type="button" class="b sm" id="storeMsgSave">Simpan pesan</button>
+            <input id="storeClosedMsg" placeholder="Maaf, saat ini toko sedang tutup sementara..." />
+          </div>
+          <div class="schedule-box">
+            <label class="chk-row" for="storeAutoSchedule">
+              <input type="checkbox" id="storeAutoSchedule" />
+              <span>Aktifkan jadwal jam buka &amp; tutup otomatis (WIB)</span>
+            </label>
+            <div class="time-row">
+              <div class="f">
+                <label for="storeOpenTime">Jam Buka</label>
+                <input type="time" id="storeOpenTime" value="08:00" />
+              </div>
+              <div class="f">
+                <label for="storeCloseTime">Jam Tutup</label>
+                <input type="time" id="storeCloseTime" value="22:00" />
+              </div>
+              <button type="button" class="b p sm" id="storeMsgSave">Simpan jadwal &amp; pesan</button>
+            </div>
+            <div class="mu" id="storeScheduleHint">
+              Jika ditutup manual, web awal tetap tutup walaupun sedang di dalam jam operasional.
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch" style="margin-bottom: 12px">
+            <div>
+              <h2>Suara notifikasi pesanan masuk</h2>
+              <div class="mu">Pengaturan tersimpan di perangkat/browser ini.</div>
+            </div>
+            <button type="button" class="b sm" id="soundTestBtn">🔊 Tes suara</button>
+          </div>
+          <div class="sound-grid">
+            <div class="f">
+              <label class="chk-row" for="soundEnabled" style="margin-top: 6px">
+                <input type="checkbox" id="soundEnabled" checked />
+                <span>Aktifkan suara saat ada pesanan baru</span>
+              </label>
+            </div>
+            <div class="f">
+              <label for="soundTone">Pilihan nada</label>
+              <select id="soundTone">
+                <option value="classic">Klasik (Beep)</option>
+                <option value="dingdong">Lonceng ganda (Ding-dong)</option>
+                <option value="chime">Ceria (Chime)</option>
+                <option value="alarm">Keras (Alarm kasir)</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="soundVolume">Volume</label>
+              <div class="vol-row">
+                <input type="range" id="soundVolume" min="0" max="100" step="5" value="60" />
+                <span class="vol-val" id="soundVolText">60%</span>
+              </div>
             </div>
           </div>
         </div>
@@ -868,7 +992,7 @@
           <div class="card">
             <div class="mu">Menu tersedia</div>
             <div class="big" id="mProd">0</div>
-            <div class="mu">Tampil di storefront</div>
+            <div class="mu" id="mProdSub">Tampil di storefront</div>
           </div>
           <div class="card">
             <div class="mu">Integrasi Olsera POS</div>
@@ -946,6 +1070,7 @@
                   <th>Kategori</th>
                   <th>SKU</th>
                   <th>Harga (Rp)</th>
+                  <th>Status</th>
                   <th></th>
                 </tr>
               </thead>
@@ -1354,25 +1479,108 @@
       }
     }
     async function getP() {
-      P = (await api('/products')).products || [];
+      P = (await api('/products/all')).products || [];
       rP();
     }
     const BASE_TITLE = document.title;
+    const SOUND_KEY = 'rami_admin_sound';
     let seenIds = null;
-    function beep() {
+    function loadSoundCfg() {
+      const def = { enabled: true, volume: 60, tone: 'classic' };
       try {
-        const c = new (window.AudioContext || window.webkitAudioContext)(),
-          o = c.createOscillator(),
-          g = c.createGain();
-        o.connect(g);
-        g.connect(c.destination);
-        o.frequency.value = 880;
-        g.gain.setValueAtTime(0.15, c.currentTime);
-        o.start();
-        o.stop(c.currentTime + 0.3);
-        setTimeout(() => c.close(), 500);
+        const raw = JSON.parse(localStorage.getItem(SOUND_KEY) || '{}');
+        return {
+          enabled: raw.enabled !== false,
+          volume: Number.isFinite(Number(raw.volume)) ? Math.max(0, Math.min(100, Number(raw.volume))) : 60,
+          tone: ['classic', 'dingdong', 'chime', 'alarm'].includes(raw.tone) ? raw.tone : 'classic',
+        };
+      } catch {
+        return def;
+      }
+    }
+    let soundCfg = loadSoundCfg();
+    function saveSoundCfg() {
+      try {
+        localStorage.setItem(SOUND_KEY, JSON.stringify(soundCfg));
       } catch (_) { }
     }
+    function renderSoundCfg() {
+      const on = soundCfg.enabled !== false;
+      const topBtn = $('soundMuteTop');
+      if (topBtn) {
+        topBtn.className = on ? 'pos store-btn' : 'pos store-btn off';
+        topBtn.firstChild.textContent = on ? '🔊' : '🔇';
+        $('soundTxtTop').textContent = on ? 'Suara On' : 'Bisukan';
+      }
+      if ($('soundEnabled')) $('soundEnabled').checked = on;
+      if ($('soundTone')) $('soundTone').value = soundCfg.tone;
+      if ($('soundVolume')) $('soundVolume').value = soundCfg.volume;
+      if ($('soundVolText')) $('soundVolText').textContent = soundCfg.volume + '%';
+    }
+    function playToneSequence(notes, volPercent) {
+      const gainMax = Math.max(0.01, (Number(volPercent) / 100) * 0.45);
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const c = new Ctx();
+      let maxEnd = 0;
+      notes.forEach(([freq, start, dur, type = 'sine']) => {
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, c.currentTime + start);
+        g.gain.exponentialRampToValueAtTime(gainMax, c.currentTime + start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+        o.connect(g);
+        g.connect(c.destination);
+        o.start(c.currentTime + start);
+        o.stop(c.currentTime + start + dur + 0.02);
+        maxEnd = Math.max(maxEnd, start + dur);
+      });
+      setTimeout(() => c.close().catch(() => { }), Math.round((maxEnd + 0.2) * 1000));
+    }
+    function beep(force = false) {
+      if (!force && !soundCfg.enabled) return;
+      if (soundCfg.volume <= 0) return;
+      try {
+        const patterns = {
+          classic: [[880, 0, 0.28, 'sine']],
+          dingdong: [[880, 0, 0.22, 'triangle'], [660, 0.22, 0.34, 'triangle']],
+          chime: [[523.25, 0, 0.16, 'sine'], [659.25, 0.14, 0.16, 'sine'], [783.99, 0.28, 0.32, 'sine']],
+          alarm: [[1046.5, 0, 0.16, 'square'], [1046.5, 0.22, 0.16, 'square']],
+        };
+        playToneSequence(patterns[soundCfg.tone] || patterns.classic, soundCfg.volume);
+      } catch (_) { }
+    }
+    renderSoundCfg();
+    $('soundMuteTop').onclick = () => {
+      soundCfg.enabled = !soundCfg.enabled;
+      saveSoundCfg();
+      renderSoundCfg();
+      toast(soundCfg.enabled ? 'Suara pesanan masuk aktif' : 'Suara pesanan masuk dibisukan');
+      if (soundCfg.enabled) beep(true);
+    };
+    $('soundEnabled').onchange = (e) => {
+      soundCfg.enabled = e.target.checked;
+      saveSoundCfg();
+      renderSoundCfg();
+      toast(soundCfg.enabled ? 'Suara pesanan masuk aktif' : 'Suara pesanan masuk dibisukan');
+    };
+    $('soundTone').onchange = (e) => {
+      soundCfg.tone = e.target.value;
+      saveSoundCfg();
+      beep(true);
+    };
+    $('soundVolume').oninput = (e) => {
+      soundCfg.volume = Number(e.target.value);
+      $('soundVolText').textContent = soundCfg.volume + '%';
+      saveSoundCfg();
+    };
+    $('soundTestBtn').onclick = () => {
+      if (soundCfg.volume <= 0) return toast('Volume masih 0%, geser slider terlebih dahulu', 'error');
+      beep(true);
+      if (!soundCfg.enabled) toast('Preview diputar (status suara saat ini sedang dibisukan)');
+    };
     window.addEventListener('focus', () => { document.title = BASE_TITLE; });
     async function getO() {
       O = (await api('/orders')).orders || [];
@@ -1403,51 +1611,86 @@
       if (S.taxPercent !== undefined) $('qTax').value = S.taxPercent;
       S.outletId = String(S.outletId || DEFAULT_OUTLET);
       S.storeOpen = S.storeOpen !== false;
+      S.manualOpen = S.manualOpen !== undefined ? S.manualOpen !== false : S.storeOpen;
+      S.autoSchedule = Boolean(S.autoSchedule);
+      S.openTime = S.openTime || '08:00';
+      S.closeTime = S.closeTime || '22:00';
       S.closedMessage = S.closedMessage || DEFAULT_CLOSED_MSG;
       $('oOutlet').textContent = S.outletId;
       $('oOutletIn').value = S.outletId;
       renderStoreStatus();
     }
     function renderStoreStatus() {
-      const open = S.storeOpen !== false;
+      const effectiveOpen = S.storeOpen !== false;
+      const manualOpen = S.manualOpen !== false;
+      const autoSchedule = Boolean(S.autoSchedule);
+      const openTime = S.openTime || '08:00';
+      const closeTime = S.closeTime || '22:00';
       const topBtn = $('storeToggleTop');
       const card = $('storeCard');
       const badge = $('storeStatusBadge');
       const desc = $('storeStatusDesc');
       const btn = $('storeToggleBtn');
       const msgIn = $('storeClosedMsg');
+      const schedChk = $('storeAutoSchedule');
+      const openIn = $('storeOpenTime');
+      const closeIn = $('storeCloseTime');
+      const hint = $('storeScheduleHint');
       if (topBtn) {
-        topBtn.className = open ? 'pos store-btn' : 'pos store-btn off';
-        $('storeTxtTop').textContent = open ? 'Web Buka' : 'Web Tutup';
+        topBtn.className = effectiveOpen ? 'pos store-btn' : 'pos store-btn off';
+        $('storeTxtTop').textContent = effectiveOpen
+          ? 'Web Buka'
+          : (manualOpen ? 'Di Luar Jam' : 'Web Tutup');
       }
-      if (card) card.classList.toggle('closed', !open);
+      if (card) card.classList.toggle('closed', !effectiveOpen);
       if (badge) {
-        badge.className = open ? 'bg ok' : 'bg er';
-        badge.textContent = open ? 'BUKA' : 'TUTUP';
+        badge.className = effectiveOpen ? 'bg ok' : 'bg er';
+        badge.textContent = effectiveOpen
+          ? 'BUKA'
+          : (manualOpen && autoSchedule ? 'TUTUP (DI LUAR JAM)' : 'TUTUP MANUAL');
       }
       if (desc) {
-        desc.textContent = open
-          ? 'Pelanggan dapat melihat menu dan membuat pesanan online.'
-          : 'Web awal sedang dimatikan. Pelanggan tidak dapat membuat pesanan baru.';
+        if (effectiveOpen) {
+          desc.textContent = autoSchedule
+            ? `Pelanggan dapat memesan. Jadwal otomatis aktif: ${openTime} – ${closeTime} WIB.`
+            : 'Pelanggan dapat melihat menu dan membuat pesanan online.';
+        } else if (manualOpen && autoSchedule) {
+          desc.textContent = `Di luar jam operasional (${openTime} – ${closeTime} WIB). Web awal otomatis ditutup.`;
+        } else {
+          desc.textContent = 'Web awal ditutup manual. Pelanggan tidak dapat membuat pesanan baru sampai dibuka kembali.';
+        }
       }
       if (btn) {
-        btn.className = open ? 'b d' : 'b g';
-        btn.textContent = open ? 'Matikan Web Awal (Tutup Toko)' : 'Aktifkan Web Awal (Buka Toko)';
+        btn.className = manualOpen ? 'b d' : 'b g';
+        btn.textContent = manualOpen ? 'Matikan Web Awal (Tutup Manual)' : 'Aktifkan Web Awal (Buka Toko)';
       }
       if (msgIn && document.activeElement !== msgIn) {
         msgIn.value = S.closedMessage || DEFAULT_CLOSED_MSG;
       }
+      if (schedChk && document.activeElement !== schedChk) {
+        schedChk.checked = autoSchedule;
+      }
+      if (openIn && document.activeElement !== openIn) openIn.value = openTime;
+      if (closeIn && document.activeElement !== closeIn) closeIn.value = closeTime;
+      if (hint) {
+        hint.textContent = autoSchedule
+          ? `Jadwal aktif: buka ${openTime} – tutup ${closeTime} WIB. Tutup manual tetap memprioritaskan penutupan.`
+          : 'Jika ditutup manual, web awal tetap tutup walaupun sedang di dalam jam operasional.';
+      }
     }
-    async function updateStoreStatus(nextOpen, customMessage) {
+    async function updateStoreStatus(overrides = {}) {
       const buttons = [$('storeToggleTop'), $('storeToggleBtn'), $('storeMsgSave')].filter(Boolean);
       buttons.forEach((b) => (b.disabled = true));
       try {
         const payload = {
-          isOpen: nextOpen,
-          closedMessage: (customMessage ?? $('storeClosedMsg').value).trim() || DEFAULT_CLOSED_MSG,
+          isOpen: overrides.isOpen !== undefined ? overrides.isOpen : (S.manualOpen !== false),
+          closedMessage: (overrides.closedMessage ?? $('storeClosedMsg').value).trim() || DEFAULT_CLOSED_MSG,
+          autoSchedule: overrides.autoSchedule !== undefined ? overrides.autoSchedule : $('storeAutoSchedule').checked,
+          openTime: overrides.openTime ?? $('storeOpenTime').value,
+          closeTime: overrides.closeTime ?? $('storeCloseTime').value,
         };
         const d = await api('/settings/store-status', 'PUT', payload);
-        S = { ...S, ...(d.settings || {}), storeOpen: nextOpen, closedMessage: payload.closedMessage };
+        S = { ...S, ...(d.settings || {}) };
         renderStoreStatus();
         getL().catch(() => { });
         return d;
@@ -1456,22 +1699,24 @@
       }
     }
     function handleToggleStore() {
-      const nextOpen = S.storeOpen === false;
+      const nextOpen = S.manualOpen === false;
       const q = nextOpen
         ? 'Aktifkan kembali web awal dan buka pemesanan online?'
-        : 'Matikan web awal (tutup toko sementara)? Pelanggan tidak akan bisa membuat pesanan baru sampai dibuka kembali.';
+        : 'Matikan web awal (tutup toko manual)? Pelanggan tidak akan bisa membuat pesanan baru sampai dibuka kembali.';
       if (!confirm(q)) return;
       safe(async () => {
-        await updateStoreStatus(nextOpen);
-        toast(nextOpen ? 'Web awal dibuka kembali' : 'Web awal ditutup sementara');
+        const d = await updateStoreStatus({ isOpen: nextOpen });
+        if (!nextOpen) toast('Web awal ditutup manual');
+        else if (d.settings?.storeOpen === false) toast('Saklar manual aktif, tapi saat ini di luar jam operasional');
+        else toast('Web awal dibuka kembali');
       });
     }
     $('storeToggleTop').onclick = handleToggleStore;
     $('storeToggleBtn').onclick = handleToggleStore;
     $('storeMsgSave').onclick = () =>
       safe(async () => {
-        await updateStoreStatus(S.storeOpen !== false, $('storeClosedMsg').value);
-        toast('Pesan toko tutup disimpan');
+        await updateStoreStatus();
+        toast('Jadwal jam buka/tutup & pesan disimpan');
       });
     async function getL() {
       const d = await api('/logs');
@@ -1498,7 +1743,14 @@
       $('mPaid').textContent = paid.length + ' pesanan lunas';
       $('mOrd').textContent = td.length;
       $('mPend').textContent = td.length - paid.length + ' menunggu pembayaran';
-      $('mProd').textContent = P.length;
+      const activeCount = P.filter((p) => p.active !== false).length;
+      const closedCount = P.length - activeCount;
+      $('mProd').textContent = activeCount;
+      if ($('mProdSub')) {
+        $('mProdSub').textContent = closedCount > 0
+          ? `Tampil di storefront (${closedCount} ditutup)`
+          : 'Tampil di storefront';
+      }
     }
 
     /* ---- Menu ---- */
@@ -1512,16 +1764,18 @@
       $('ptb').innerHTML = l.length
         ? l
           .map(
-            (
-              p,
-            ) => `<tr><td><div class="th">${p.image ? `<img src="${esc(p.image)}" alt="">` : esc(p.icon || '☕')}</div></td>
+            (p) => {
+              const on = p.active !== false;
+              return `<tr class="${on ? '' : 'off'}"><td><div class="th">${p.image ? `<img src="${esc(p.image)}" alt="">` : esc(p.icon || '☕')}</div></td>
   <td><b>${esc(p.name)}</b><div class="mu">${esc(p.desc || 'Tanpa deskripsi')}</div></td><td><span class="bg ${esc(p.cat || 'kopi')}">${esc(p.cat || 'menu')}</span></td>
   <td><code style="color:var(--pk)">${esc(p.olsera_sku || '-')}</code></td>
   <td><div class="pe"><input type="number" class="pi" id="pr_${esc(p.id)}" value="${Number(p.price)}" min="0" step="500"><button class="b p sm" data-a="price" data-id="${esc(p.id)}">Simpan</button></div></td>
-  <td style="white-space:nowrap"><button class="b sm" data-a="edit" data-id="${esc(p.id)}">Edit</button> <button class="b d sm" data-a="del" data-id="${esc(p.id)}">Hapus</button></td></tr>`,
+  <td><button class="b sm ${on ? 'g' : 'd'}" data-a="tog" data-id="${esc(p.id)}" title="${on ? 'Klik untuk menutup menu di web awal' : 'Klik untuk membuka kembali menu'}">${on ? 'Buka ✓' : 'Ditutup'}</button></td>
+  <td style="white-space:nowrap"><button class="b sm" data-a="edit" data-id="${esc(p.id)}">Edit</button> <button class="b d sm" data-a="del" data-id="${esc(p.id)}">Hapus</button></td></tr>`;
+            },
           )
           .join('')
-        : '<tr><td colspan="6" class="em">Belum ada menu. Klik “Tambah menu” untuk mulai.</td></tr>';
+        : '<tr><td colspan="7" class="em">Belum ada menu. Klik “Tambah menu” untuk mulai.</td></tr>';
     }
     $('ptb').onclick = (e) => {
       const b = e.target.closest('[data-a]');
@@ -1530,6 +1784,23 @@
         a = b.dataset.a,
         p = P.find((x) => x.id === id);
       if (a === 'edit') return pmOpen(id);
+      if (a === 'tog')
+        safe(async () => {
+          b.disabled = true;
+          try {
+            const d = await api(`/products/${encodeURIComponent(id)}/toggle`, 'PUT');
+            if (p && d.product) p.active = d.product.active;
+            rP();
+            metrics();
+            toast(
+              d.product?.active !== false
+                ? `Menu "${p ? p.name : id}" dibuka kembali`
+                : `Menu "${p ? p.name : id}" ditutup`,
+            );
+          } finally {
+            b.disabled = false;
+          }
+        });
       if (a === 'price')
         safe(async () => {
           const v = Number($('pr_' + id).value);
@@ -1603,6 +1874,7 @@
           let image = $('pmImg').value;
           if (image.startsWith('data:image'))
             image = (await api('/upload', 'POST', { imageBase64: image })).url;
+          const existing = $('pmId').value ? P.find((x) => x.id === $('pmId').value) : null;
           await api('/products', 'POST', {
             id: $('pmId').value || undefined,
             name,
@@ -1612,6 +1884,7 @@
             olsera_sku: $('pmSku').value.trim(),
             image,
             icon: { kopi: '☕', makanan: '🍚' }[cat] || '🥐',
+            active: existing ? existing.active !== false : true,
           });
         } finally {
           b.disabled = false;
